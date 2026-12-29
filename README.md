@@ -93,9 +93,11 @@ Projeyi kendi bilgisayarında çalıştırmak isteyen kullanıcıların aşağı
 
 | Dosya | Açıklama |
 |---|---|
-| `AI_Research_Agent_Assistant.json` | AI Research Agent iş akışı |
-| `AI Job Tracker – Antalya İş İlanları.json` | AI Job Tracker iş akışı |
+| `AI_Research_Agent.json` | AI Research Agent iş akışı |
+| `AI_Job_Tracker.json` | AI Job Tracker iş akışı |
 | `README.md` | Proje tanıtımı ve genel açıklamalar |
+| `INSTALLATION.md` | Kurulum rehberi |
+| `CONFIGURATION.md` | API ve bağlantı yapılandırma rehberi |
 
 ## 8. Projenin Geliştirilme Amacı
 
