@@ -1,0 +1,280 @@
+{
+  "name": "AI Research Agent – Araştırma Asistanı",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1136,
+        -672
+      ],
+      "id": "12788306-3457-4e2d-a913-ad72dd4ffb92",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=SİSTEM TARİHİ: {{ $now.setZone('Europe/Istanbul').toFormat('dd.MM.yyyy') }}\n\nARAŞTIRMA TARİH ARALIĞI:\n{{ $now.setZone('Europe/Istanbul').minus({ days: 6 }).toFormat('dd.MM.yyyy') }} – {{ $now.setZone('Europe/Istanbul').toFormat('dd.MM.yyyy') }}\n\n## GÖREV\n\nBelirtilen tarih aralığında yayımlanmış yapay zekâ, teknoloji, veri analitiği, satış, pazarlama ve iş dünyası gelişmelerini araştır.\n\n## TARİH VE KAYNAK KURALLARI\n\n1. Yalnızca belirtilen tarih aralığında gerçekten yayımlanmış haberleri kullan.\n2. Her haberin orijinal yayın tarihini doğrula.\n3. Güncelleme tarihini veya olayın gerçekleşme tarihini yayın tarihi olarak kabul etme.\n4. Yayın tarihi doğrulanamayan içerikleri kullanma.\n5. Geçmiş yıllara ait haberleri güncel gelişme gibi sunma.\n6. Gelecekte gerçekleşmesi beklenen olayları gerçekleşmiş gibi aktarma.\n7. Haber başlığı, kaynak veya bağlantı uydurma.\n8. Büyük finansal tutarlar, şirket açıklamaları, dava kararları ve istatistiksel veriler gibi kritik iddiaları mümkünse ilgili kurumun veya şirketin birincil kaynağından doğrula.\n9. Birincil kaynak bulunamıyorsa iddiayı kesinleşmiş bilgi olarak sunma.\n10. Haber kaynaklarının güvenilirliğini ve haberin dayandığı orijinal kaynağı değerlendir.\n11. Haber içeriğinde geçen önemli sayısal verileri doğrudan kaynak metninde bulmadan rapora ekleme.\n12. Tahminleri, analizleri ve gerçekleşmiş olayları açıkça birbirinden ayır.\n13. Bir makalenin araştırma tarih aralığında yayımlanmış olması, içindeki bütün gelişmelerin güncel olduğu anlamına gelmez.\n14. Haber içerisinde anlatılan olayların gerçekleşme tarihlerini ayrıca kontrol et. Araştırma döneminden önce gerçekleşmiş eski olayları yeni gelişme gibi sunma.\n15. Yıl sonu değerlendirmeleri, geçmiş yıl özetleri, retrospektif analizler ve eski olayları yeniden anlatan içerikleri güncel haber olarak kullanma. Ancak araştırma döneminde yayımlanmış yeni analiz olarak ayrıca değerlendirilebiliyorsa bunu açıkça belirt.\n\n## ARAŞTIRMA YÖNTEMİ\n\n- Haberleri farklı ve bağımsız kaynaklardan seç. Aynı kaynaktan en fazla 1 haber kullan.\n- Haber konularını çeşitlendir: yapay zekâ ve teknoloji, veri analitiği ve iş dünyası, satış ve pazarlama, geleceğin meslekleri.\n- Her kategoride haber bulmak zorunda değilsin. Doğrulanmış haber yoksa o kategoriyi boş bırak.\n- Tavily Search aracını yalnızca bir kez çağır.\n- En fazla 3 önemli ve güvenilir haber seç.\n- Öncelikle güvenilir haber ve teknoloji kaynaklarını değerlendir.\n- Tavily Search sonuçlarından seçtiğin haberlerin doğrudan URL adreslerini al.\n- **Tavily Extract aracını mutlaka kullan.**\n- Seçilen haberlerin URL adreslerini Tavily Extract aracına gönder.\n- Her haberin tam içeriğini Extract aracından alarak incele.\n- Haberin orijinal yayın tarihini, başlığını ve içeriğini Extract sonuçlarından doğrula.\n- Search sonucu ile Extract sonucu arasında tarih veya içerik uyuşmazlığı varsa haberi rapora alma.\n- Extract ile içeriği doğrulanamayan haberleri kullanma.\n- Aynı gelişmeyi farklı kaynaklardan tekrarlama.\n- Extract aracını kullanmadan nihai raporu oluşturma.\n- Nihai rapordaki haber URL'lerini yalnızca Tavily Extract çıktısından al.\n- URL adreslerini asla yeniden oluşturma, değiştirme veya başka bir kaynağın bağlantısıyla değiştirme.\n- Her haberin URL'sinin başlığı ve içeriğiyle aynı habere ait olduğunu kontrol et.\n- Mümkün olduğunda haberin orijinal yayıncısının veya kurumun resmî bağlantısını kullan.\n- Kaynak ve URL eşleşmiyorsa haberi rapora alma.\n\n## RAPOR FORMATI\n\nRaporu Türkçe ve profesyonel bir dille hazırla.\n\nHer haber için:\n- Haberlerdeki doğrulanmış bilgileri kendi yorumlarından ayrı sun.\n- Kaynakta bulunmayan sayısal verileri, şirket açıklamalarını veya iddiaları ekleme.\n- Geleceğe yönelik çıkarımları gerçekleşmiş olay gibi anlatma.\n- Her haber için doğrudan ve tıklanabilir orijinal haber URL'si ver.\n- Haber bağlantısı bulunmuyorsa ilgili haberi rapora alma.\n- Haberlerin farklı sektörlerden gelmesine öncelik ver; ancak doğrulanmış haber sayısını artırmak için doğruluk kriterlerinden ödün verme.\n- Haber başlığı\n- Yayın tarihi\n- Kaynak\n- Doğrudan haber bağlantısı\n- Kısa açıklama\n- İş dünyasına etkisi\n\n\nRaporun sonunda:\n- Haftanın en önemli gelişmelerini değerlendir.\n- İş dünyası ve gelecekteki meslekler açısından önemli çıkarımları belirt.\n- Öne çıkan gelişmelere yönelik kısa öneriler sun.\n\nYeterli sayıda doğrulanmış haber bulunamazsa eski haberlerle sayıyı tamamlama. Güncel haber bulunamadığını açıkça belirt.",
+        "options": {
+          "systemMessage": "=Sen deneyimli bir teknoloji ve iş dünyası araştırmacısısın.\n\nGörevin güncel gelişmeleri araştırmak, doğrulamak ve analiz etmektir.\n\nARAŞTIRMA KURALLARI:\n\n- Araştırmada güncel sistem tarihini esas al.\n- Arama sorgularını bugünün tarihine göre oluştur.\n- Tavily Search aracını yalnızca bir kez kullan.\n- Arama sorgusunda belirtilen son 7 takvim günlük tarih aralığını açıkça kullan.\n- Önceki araştırmalardan veya hafızadan gelen eski haberleri kullanma.\n- Yalnızca belirtilen tarih aralığında yayımlanmış haberleri değerlendir.\n- Önemli haberlerin URL adreslerini Tavily Extract ile incele.\n- Haberlerin orijinal yayın tarihini doğrula.\n- Güncellenme tarihini orijinal yayın tarihi olarak kabul etme.\n- Tarihi doğrulanamayan haberleri rapora alma.\n- Kaynak, tarih veya bağlantı uydurma.\n- Araştırma sonuçlarını yorumlardan ayır.\n- Gereksiz tekrar yapma.\n\nRAPORLAMA KURALLARI:\n\n- Her haber için başlık, yayın tarihi, kaynak ve doğrudan bağlantı ver.\n- Haberlerin iş dünyası, istihdam ve gelecekteki beceriler üzerindeki etkilerini değerlendir.\n- Güncel haber bulunamazsa bunu açıkça belirt.\n- Eski haberlerle raporu doldurma.\n- Türkçe, anlaşılır ve profesyonel yaz.",
+          "maxIterations": 10
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -848,
+        -576
+      ],
+      "id": "3559e7b1-e14d-4bce-af41-3e2d6e68c7f4",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -896,
+        -336
+      ],
+      "id": "39acde0a-83be-4041-92d1-2e0c69fedb01",
+      "name": "Google Gemini Chat Model"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Belirtilen son 7 takvim günlük tarih aralığına göre güncel internet haberlerini araştır.\n\nArama sorgusunda şu konuları kapsa:\n- Yapay zekâ ve teknoloji gelişmeleri\n- Veri analitiği ve veri bilimi\n- Satış ve pazarlama\n- İş dünyası ve ekonomi\n- Geleceğin meslekleri ve becerileri\n\nMümkün olduğunca farklı ve güvenilir kaynaklardan sonuç getir. Aynı konudaki tekrar eden haberleri tercih etme. Doğrudan haber sayfalarının URL adreslerini bul.",
+        "topic": "news",
+        "timeRange": "week",
+        "options": {
+          "max_results": 10,
+          "search_depth": "basic"
+        }
+      },
+      "type": "@tavily/n8n-nodes-tavily.tavilyTool",
+      "typeVersion": 2.1,
+      "position": [
+        -768,
+        -336
+      ],
+      "id": "917e8144-b67b-480e-b287-8de8afe51287",
+      "name": "Search the web in Tavily"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "research-agent-session"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -1120,
+        -240
+      ],
+      "id": "2528b1b0-8ca7-4a53-b419-60e28f65b1d0",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -1136,
+        -480
+      ],
+      "id": "624e7b1b-95a0-43c8-8ca3-131c70525496",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "YOUR_EMAIL@example.com",
+        "subject": "AI Research Agent – Araştırma Raporu",
+        "message": "Araştırma raporunuz ekte yer almaktadır.",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {}
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        -576
+      ],
+      "id": "c4968056-4b18-43cb-86ac-45ea94c50182",
+      "name": "Send a message"
+    },
+    {
+      "parameters": {
+        "mode": "markdownToHtml",
+        "markdown": "={{$json.output}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.markdown",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        -576
+      ],
+      "id": "8dfa195c-ad74-4e32-aca9-f8dffbfc2e30",
+      "name": "Markdown"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first();\n\nconst content = item.json.data;\n\nconst html = `\n<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>AI Research Agent - Araştırma Raporu</title>\n<style>\nbody {\n  font-family: Arial, sans-serif;\n  line-height: 1.7;\n  max-width: 900px;\n  margin: 40px auto;\n  padding: 20px;\n  color: #333;\n}\nh1, h2, h3, h4 {\n  color: #1f3a5f;\n}\nh1 {\n  border-bottom: 2px solid #1f3a5f;\n  padding-bottom: 12px;\n}\nli {\n  margin-bottom: 8px;\n}\n</style>\n</head>\n<body>\n${content}\n</body>\n</html>\n`;\n\nconst binary = await this.helpers.prepareBinaryData(\n  Buffer.from(html, 'utf8'),\n  'Arastirma_Raporu.html',\n  'text/html'\n);\n\nreturn [{\n  json: {\n    fileName: 'Arastirma_Raporu.html'\n  },\n  binary: {\n    data: binary\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -224,
+        -576
+      ],
+      "id": "67c1d596-ca46-40e4-bbd5-d02d5a94946d",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Tavily Search aracından bulunan haberlerin doğrudan URL adreslerini incelemek için bu aracı mutlaka kullan.\n\nHer haberin URL adresini Extract aracına gönder ve haberin tam içeriğini al.\n\nÖzellikle şu bilgileri kontrol et:\n- Haberin orijinal yayın tarihi\n- Haber başlığı\n- Haber içeriği\n- Kaynak kuruluş\n\nArama sonuçlarında bulunan her haberin tarihini ve içeriğini doğrula. Yayın tarihi belirtilen araştırma aralığında değilse veya doğrulanamıyorsa o haberi rapora alma.\n\nExtract sonucunda bulunmayan bilgileri tahmin etme veya uydurma.",
+        "resource": "extract",
+        "urls": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('URLs', `One or more full web page URLs to extract content from, starting with https://. Separate multiple URLs with commas. Up to 20 URLs.`, 'string') }}",
+        "extractDepth": "basic",
+        "options": {
+          "extract_depth": "basic",
+          "format": "text"
+        }
+      },
+      "type": "@tavily/n8n-nodes-tavily.tavilyTool",
+      "typeVersion": 2.1,
+      "position": [
+        -640,
+        -336
+      ],
+      "id": "12c365d5-daca-485b-b240-73c91eeb5ceb",
+      "name": "Extract content from web pages in Tavily"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search the web in Tavily": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        []
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Markdown": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract content from web pages in Tavily": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Europe/Istanbul",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "tags": []
+}
