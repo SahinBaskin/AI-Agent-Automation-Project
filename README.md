@@ -112,3 +112,14 @@ Proje ile manuel araştırma süreçlerinin azaltılması, bilgiye erişimin kol
 **AI Model:** Google Gemini  
 **Research Tool:** Tavily  
 **Notification:** Gmail
+
+
+## 9. Workflow Ekran Görüntüleri
+
+### AI Research Agent – Araştırma Asistanı
+
+![AI Research Agent Workflow](AI_Research_Agent_Workflow.png)
+
+### AI Job Tracker – Antalya İş İlanları
+
+![AI Job Tracker Workflow](AI_Job_Tracker_Workflow.png)
